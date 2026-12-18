@@ -38,7 +38,7 @@ Gerencia ve **proyectos de negocio** (módulos del Portal Colher, Gestión TR4, 
 2. `node scripts/modulos.mjs` — recalcula fechas y horas por proyecto.
 3. Para cada proyecto con `ultimo_cambio` > `analizado_hasta` (el sitio lo marca "por actualizar"): lee solo los cambios nuevos de ese proyecto (`ultimos_cambios` en modulos-stats y, si hace falta, `git log` en `.cache/repos`), actualiza en la ficha solo lo afectado (funcionalidades, línea de tiempo, estado, avance, horas_estimadas) y pon `analizado_hasta` = hoy. Si solo hubo cambios menores, no toques avance.
 4. Ajusta el resumen y las tareas del área si cambió algo relevante.
-5. `node scripts/build.mjs`, revisar en local (`python -m http.server 5500`) y pedir confirmación antes del push.
+5. `node scripts/build.mjs`, dejar el sitio corriendo en local en un puerto distinto de 4200 (`python -m http.server 5510`), pasar el link y esperar el OK del usuario antes del push.
 
 ## Seguridad
 
