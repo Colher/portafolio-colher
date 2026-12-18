@@ -1,17 +1,20 @@
 #!/usr/bin/env node
-// Lee el frontmatter de informe/proyectos/*.md + hechos de data/repos/*.json
-// y genera data/site.json, que es lo único que lee el sitio para pintar tarjetas y la línea de tiempo.
-// También marca como "analizado" cada repo cuya ficha cubre su último commit, y lo saca de data/pending.json.
+// Genera data/site.json (lo único que lee el sitio) a partir de:
+//  - config/modulos.json            proyectos de negocio y sistemas
+//  - data/modulos-stats.json        fechas, cambios y horas registradas (scripts/modulos.mjs)
+//  - informe/proyectos/<slug>.md    ficha para gerencia (frontmatter: estado, avance, horas_estimadas, áreas...)
+// Además marca en data/state.json qué repos quedaron cubiertos por las fichas y limpia data/pending.json.
 //
-// Uso: node scripts/build.mjs
+// Uso: node scripts/modulos.mjs && node scripts/build.mjs
 
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const P = (...a) => join(ROOT, ...a);
 const readJson = (p, d) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : d);
+const today = new Date().toISOString().slice(0, 10);
 
 export function frontmatter(text) {
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -19,8 +22,7 @@ export function frontmatter(text) {
   const out = {};
   for (const line of m[1].split(/\r?\n/)) {
     const kv = line.match(/^([\w_]+):\s*(.*)$/);
-    if (!kv) continue;
-    out[kv[1]] = parseValue(kv[2].replace(/\s+#.*$/, "").trim());
+    if (kv) out[kv[1]] = parseValue(kv[2].replace(/\s+#.*$/, "").trim());
   }
   return out;
 }
@@ -34,65 +36,85 @@ function parseValue(v) {
   return v.replace(/^["']|["']$/g, "");
 }
 
-const projDir = P("informe", "proyectos");
-const files = existsSync(projDir) ? readdirSync(projDir).filter((f) => f.endsWith(".md")) : [];
+const cfg = readJson(P("config", "modulos.json"), { sistemas: [], modulos: [] });
+const stats = readJson(P("data", "modulos-stats.json"), { modulos: {} });
 const state = readJson(P("data", "state.json"), { repos: {} });
 const pending = readJson(P("data", "pending.json"), { repos: {} });
-const today = new Date().toISOString().slice(0, 10);
 
-const proyectos = files.map((f) => {
-  const fm = frontmatter(readFileSync(join(projDir, f), "utf8"));
-  const facts = readJson(P("data", "repos", `${fm.repo || f.replace(/\.md$/, "")}.json`), null);
-  const repo = fm.repo || f.replace(/\.md$/, "");
-  const real = (facts?.commits || []).filter((c) => c.kind !== "template");
-
-  // ¿La ficha cubre el último commit? -> marcar como analizado
-  // Cubierto si el SHA analizado existe y no hay commits de un día posterior
-  // (el análisis lee el repo entero, así que los commits del mismo día ya están incluidos).
-  const latest = real[0]?.sha?.slice(0, 7);
-  const ref = real.find((c) => c.sha.startsWith(String(fm.analizado_hasta_sha || "").slice(0, 7)) && fm.analizado_hasta_sha);
-  const covered = !!latest && !!ref && !real.some((c) => c.date > ref.date);
-  if (covered && state.repos[repo]) {
-    state.repos[repo].analyzed_sha = latest;
-    state.repos[repo].analyzed_at = fm.analizado_el || today;
-    delete pending.repos[repo];
-  }
-
-  // Solo datos para gerencia: nada técnico (sin mensajes de commit, SHAs, enlaces a repos ni informes técnicos)
-  const { analizado_hasta_sha, ...pub } = fm;
+const proyectos = cfg.modulos.map((m) => {
+  const file = P("informe", "proyectos", `${m.slug}.md`);
+  const fm = existsSync(file) ? frontmatter(readFileSync(file, "utf8")) : {};
+  const st = stats.modulos[m.slug] || {};
+  const f = st.fechas || {};
+  const analizado = fm.analizado_hasta || null;
   return {
-    ...pub,
-    repo,
-    md: `informe/proyectos/${f}`,
-    version: facts?.tags?.[0]?.name || null,
-    estado_actividad: facts?.estado_actividad || null,
-    dias_sin_cambios: facts?.fechas?.dias_sin_cambios_significativos ?? null,
-    commits_por_mes: facts?.commits_por_mes || {},
-    cambios_menores_tras_fin: (facts?.cambios_menores_tras_fin || []).map((c) => c.date),
-    pendiente_de_analisis: !covered,
+    slug: m.slug,
+    nombre: fm.nombre || m.nombre,
+    sistema: m.sistema,
+    tipo: m.tipo,
+    una_frase: fm.una_frase || "",
+    estado: fm.estado || (m.tipo === "backoffice" ? "Back office" : "Sin ficha"),
+    avance: m.tipo === "backoffice" ? null : typeof fm.avance === "number" ? fm.avance : null,
+    criticidad: fm.criticidad || null,
+    areas: fm.areas || [],
+    usuarios: fm.usuarios || null,
+    // Fechas: siempre de los datos calculados, para que no se desalineen con la ficha
+    fecha_inicio: f.inicio || null,
+    fecha_inicio_ingreso: f.inicio_desde_ingreso || null,
+    fecha_fin: f.fin || null,
+    ultimo_cambio: f.ultimo_cambio || null,
+    estado_actividad: st.estado_actividad || null,
+    cambios_importantes: st.cambios?.importantes ?? 0,
+    cambios_menores: st.cambios?.menores ?? 0,
+    cambios_menores_tras_fin: (st.cambios_menores_tras_fin || []).map((c) => c.date),
+    horas_estimadas: typeof fm.horas_estimadas === "number" ? fm.horas_estimadas : st.horas_registradas ?? null,
+    horas_por_mes: st.horas_por_mes || {},
+    md: existsSync(file) ? `informe/proyectos/${m.slug}.md` : null,
+    pendiente_de_analisis: !analizado || (f.ultimo_cambio && f.ultimo_cambio > analizado),
+    _repos: st.repos || [],
+    _analizado: analizado,
   };
 });
 
-const order = { "Producto": 1, "Integración": 2, "Plataforma": 3, "Datos y BI": 4, "Automatización": 5, "App móvil": 6, "Sitio web": 7, "Back office": 8 };
-proyectos.sort((a, b) => (order[a.categoria] || 9) - (order[b.categoria] || 9) || (b.commits_significativos || 0) - (a.commits_significativos || 0));
+// Un repo queda cubierto si todos los proyectos que lo usan tienen ficha analizada hasta su último cambio
+for (const [repo, r] of Object.entries(state.repos)) {
+  const users = proyectos.filter((p) => p._repos.includes(repo));
+  const covered = users.length && users.every((p) => p._analizado && (!r.last_commit_date || p._analizado >= r.last_commit_date));
+  if (covered) {
+    r.analyzed_sha = r.last_sha?.slice(0, 7) || null;
+    r.analyzed_at = today;
+    delete pending.repos[repo];
+  }
+}
+for (const p of proyectos) { delete p._repos; delete p._analizado; }
 
-const medibles = proyectos.filter((p) => typeof p.avance === "number");
+const sumH = (arr) => Math.round(arr.reduce((s, p) => s + (Number(p.horas_estimadas) || 0), 0));
+const proj = proyectos.filter((p) => p.tipo === "proyecto");
+const bo = proyectos.filter((p) => p.tipo === "backoffice");
+const medibles = proj.filter((p) => typeof p.avance === "number");
+
+const areaFile = P("informe", "area", "tareas-area.md");
+const areaFm = existsSync(areaFile) ? frontmatter(readFileSync(areaFile, "utf8")) : {};
+const horasArea = Number(areaFm.horas_estimadas_frentes) || 0;
+
 const site = {
   generado: today,
   sincronizado: state.synced_at || null,
   ingreso: state.ingreso || "2026-04-06",
+  sistemas: cfg.sistemas,
   kpis: {
-    proyectos: proyectos.length,
-    medibles: medibles.length,
+    proyectos: proj.length,
+    backoffice: bo.length,
     avance_promedio: medibles.length ? Math.round(medibles.reduce((s, p) => s + p.avance, 0) / medibles.length) : null,
-    endpoints: proyectos.reduce((s, p) => s + (Number(p.endpoints) || 0), 0),
-    pantallas: proyectos.reduce((s, p) => s + (Number(p.pantallas) || 0), 0),
-    commits_desde_ingreso: proyectos.reduce((s, p) => s + (p.commits_significativos || 0) + (p.commits_menores || 0), 0),
-    activos: proyectos.filter((p) => p.estado_actividad === "activo").length,
+    activos: proj.filter((p) => p.estado_actividad === "activo").length,
+    horas_proyectos: sumH(proj),
+    horas_backoffice: sumH(bo),
+    horas_area: horasArea,
+    horas_total: sumH(proyectos) + horasArea,
   },
   documentos: {
     resumen: existsSync(P("informe", "PORTAFOLIO_COLHER.md")) ? "informe/PORTAFOLIO_COLHER.md" : null,
-    area: existsSync(P("informe", "area", "tareas-area.md")) ? "informe/area/tareas-area.md" : null,
+    area: existsSync(areaFile) ? "informe/area/tareas-area.md" : null,
   },
   proyectos,
 };
@@ -100,4 +122,4 @@ const site = {
 writeFileSync(P("data", "site.json"), JSON.stringify(site, null, 2) + "\n");
 writeFileSync(P("data", "state.json"), JSON.stringify(state, null, 2) + "\n");
 writeFileSync(P("data", "pending.json"), JSON.stringify(pending, null, 2) + "\n");
-console.log(`site.json: ${proyectos.length} proyectos · pendientes de análisis: ${Object.keys(pending.repos).join(", ") || "ninguno"}`);
+console.log(`site.json: ${proj.length} proyectos + ${bo.length} back office · ${site.kpis.horas_total} h estimadas · pendientes: ${Object.keys(pending.repos).join(", ") || "ninguno"}`);

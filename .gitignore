@@ -6,3 +6,6 @@ node_modules/
 informe/tecnico/
 data/repos/
 data/pending.json
+informe/repos/
+data/modulos-stats.json
+config/

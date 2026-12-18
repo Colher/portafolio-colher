@@ -20,7 +20,7 @@
       "last_sha": "87e1fccf83c32b5984e86b4f08a733596f473f73",
       "last_commit_date": "2026-12-16",
       "synced_at": "2026-12-18",
-      "analyzed_sha": "8306ac6",
+      "analyzed_sha": "87e1fcc",
       "analyzed_at": "2026-12-18"
     },
     "MiddlewareTr4API": {
@@ -69,7 +69,7 @@
       "last_sha": "eecd8be7f5c106aa3569fd9a60a2633493edacf2",
       "last_commit_date": "2026-11-20",
       "synced_at": "2026-12-18",
-      "analyzed_sha": "927e826",
+      "analyzed_sha": "eecd8be",
       "analyzed_at": "2026-12-18"
     },
     "GalleryAPI": {
@@ -97,7 +97,7 @@
       "last_sha": "96d691b74099e7a76eef06710b992f3b4e7b8ad9",
       "last_commit_date": "2026-09-29",
       "synced_at": "2026-12-18",
-      "analyzed_sha": "bb68c1d",
+      "analyzed_sha": "96d691b",
       "analyzed_at": "2026-12-18"
     },
     "MIddlewareSiatAPI": {

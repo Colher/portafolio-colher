@@ -85,7 +85,7 @@ function parseLog(dir, range) {
     }
     commits.push({ sha, ts: date, date: date.slice(0, 10), author: an, self: SELF.test(an + ae), subject,
       merge: parents.split(" ").length > 1, ins, del, files: files.length,
-      areas: [...new Set(files.map((f) => f.split("/").slice(0, 2).join("/")))].slice(0, 8) });
+      paths: files });
   }
   return commits;
 }

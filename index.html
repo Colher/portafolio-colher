@@ -20,6 +20,7 @@
       <nav>
         <ul class="nav__links" id="nav-links">
           <li><a href="#resumen">Resumen</a></li>
+          <li><a href="#esfuerzo">Horas</a></li>
           <li><a href="#proyectos">Proyectos</a></li>
           <li><a href="#linea">Línea de tiempo</a></li>
           <li><a href="#area">Tareas del área</a></li>
@@ -60,37 +61,48 @@
       </div>
     </section>
 
+    <section class="section" id="esfuerzo">
+      <div class="container">
+        <div class="section__head">
+          <p class="mono kicker">02 · esfuerzo</p>
+          <h2>Horas estimadas por proyecto</h2>
+          <p class="muted">Estimación a partir de las sesiones de trabajo registradas en cada sistema, más el tiempo de análisis, pruebas y coordinación que no queda registrado. Es una referencia de magnitud, no un control de asistencia.</p>
+        </div>
+        <div class="effort" id="effort"></div>
+      </div>
+    </section>
+
     <section class="section" id="proyectos">
       <div class="container">
         <div class="section__head">
-          <p class="mono kicker">02 · proyectos</p>
-          <h2>Cada sistema, su estado y su avance</h2>
-          <p class="muted">Toca una tarjeta para ver qué hace en detalle, sus funcionalidades y su historia.</p>
+          <p class="mono kicker">03 · proyectos</p>
+          <h2>Cada proyecto, su estado y su avance</h2>
+          <p class="muted">Agrupados por sistema. Toca una fila para ver qué hace, quién lo usa y su historia.</p>
         </div>
         <div class="filters">
           <div class="chips" id="chips"></div>
           <div class="filters__right">
             <select id="estado-filter" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select>
-            <input id="search" type="search" placeholder="Buscar sistema o función…" aria-label="Buscar" />
+            <input id="search" type="search" placeholder="Buscar proyecto, área o función…" aria-label="Buscar" />
           </div>
         </div>
-        <div class="grid" id="grid"></div>
+        <div id="table"></div>
       </div>
     </section>
 
     <section class="section" id="linea">
       <div class="container">
         <div class="section__head">
-          <p class="mono kicker">03 · línea de tiempo</p>
+          <p class="mono kicker">04 · línea de tiempo</p>
           <h2>Cuándo empezó y cuándo se cerró cada proyecto</h2>
-          <p class="muted">La barra va del primer trabajo real (no la fecha de la plantilla) al último cambio significativo. Los puntos después del cierre son cambios menores: se anotan, pero no reabren el proyecto.</p>
+          <p class="muted">Cada barra va desde el primer trabajo real en el proyecto hasta su último cambio importante. Los puntos después del cierre son ajustes menores: se registran, pero no reabren el proyecto.</p>
         </div>
         <div class="gantt" id="gantt"></div>
         <div class="gantt__legend mono">
-          <span><i class="lg lg--pre"></i>antes del ingreso (equipo externo)</span>
+          <span><i class="lg lg--pre"></i>antes del ingreso</span>
           <span><i class="lg lg--post"></i>desde el ingreso</span>
           <span><i class="lg lg--open"></i>en curso</span>
-          <span><i class="lg lg--dot"></i>cambio menor</span>
+          <span><i class="lg lg--dot"></i>ajuste menor</span>
         </div>
       </div>
     </section>
@@ -98,11 +110,11 @@
     <section class="section" id="area">
       <div class="container">
         <div class="section__head">
-          <p class="mono kicker">04 · tareas del área</p>
+          <p class="mono kicker">05 · tareas del área</p>
           <h2>Lo que no se mide en %, pero sostiene todo</h2>
-          <p class="muted">Trabajo de back office del área de TI: no tiene un "porcentaje de avance" porque nunca termina, pero consume tiempo todas las semanas.</p>
+          <p class="muted">Trabajo permanente del área de TI. No tiene un porcentaje de avance porque no termina nunca, pero consume tiempo todas las semanas. Toca cada frente para ver el detalle.</p>
         </div>
-        <div class="area" id="area-grid"><p class="muted">Cargando…</p></div>
+        <div id="area-list"><p class="muted">Cargando…</p></div>
       </div>
     </section>
   </main>

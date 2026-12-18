@@ -1,273 +1,237 @@
 ---
-titulo: "Portafolio de sistemas de Colher - Resumen ejecutivo para gerencia"
+titulo: "El ecosistema en una mirada - Sistemas de Colher para gerencia"
 actualizado: 2026-12-18
-ingreso_encargado: 2026-04-06
-proyectos: 19
-proyectos_medibles: 16
-proyectos_backoffice: 3
-avance_promedio_simple: 74
-cambios_desde_ingreso: 763
-cambios_significativos_desde_ingreso: 538
-cambios_menores_desde_ingreso: 225
-versiones_publicadas_total: 110
-versiones_publicadas_desde_ingreso: 63
-fuentes: [informe/proyectos/*.md, historial de cambios de los repositorios]
 ---
 
-# Portafolio de sistemas de Colher
+# El ecosistema en una mirada
 
-Resumen ejecutivo del ecosistema de sistemas propios de Colher al 18 de diciembre de 2026. Cada proyecto tiene su ficha detallada en `informe/proyectos/`; este documento las resume y las pone en contexto.
+Resumen para gerencia de los sistemas propios de Colher al 18 de diciembre de 2026. Cada proyecto tiene su ficha con el detalle; este documento las reúne y explica cómo encajan entre sí.
 
 ## 1. Lo esencial en un minuto
 
-- Colher tiene **19 proyectos de software propios**. **12 están en uso diario**, 3 en desarrollo, 2 son prototipos, 1 está pausado y 1 es la plantilla base de la que nacen los demás.
-- El centro es el **Portal Colher**: un sitio interno de 45 pantallas donde ventas, finanzas, marketing, almacén y jefaturas trabajan con un solo usuario. Detrás tiene un servidor con 283 funciones.
-- Alrededor del portal hay servicios que le traen datos (del ERP TR4, de la app de preventa DualBiz, de las tiendas en línea de la competencia), que calculan reportes y que controlan quién puede entrar y qué puede ver.
-- La apuesta en curso es **COLMENA**, la aplicación propia de fuerza de ventas que reemplazará a DualPoint: servidor al 65 % y app móvil al 55 %.
-- Desde el ingreso del Encargado de Sistemas & BI (6 de abril de 2026) se registraron **763 cambios** en los repositorios (538 significativos y 225 menores) y se publicaron **63 versiones** en producción.
-- El avance promedio de los 16 proyectos medibles es de **74 %** (promedio simple, sin ponderar por tamaño). Los 5 sistemas más críticos están entre 82 % y 95 %.
-- **El riesgo principal no es técnico: es de concentración.** Todo el ecosistema lo mantiene una sola persona. Le siguen dos pendientes que se repiten en casi todas las fichas: refuerzo de seguridad y ausencia de pruebas automáticas.
+- Colher tiene **17 proyectos de negocio** y **9 frentes de back office** (el trabajo de fondo que sostiene a los demás). En total, 26 fichas.
+- **13 de los 17 proyectos están en uso a diario**: 11 módulos del Portal Colher y las dos integraciones (con el ERP TR4 y con la app de preventa DualBiz). Otros 3 están en desarrollo (Actividades entre áreas, COLMENA y el sitio web corporativo) y 1 es un prototipo (la tienda online).
+- El **avance promedio es de 79 %** (promedio simple de los 17 proyectos). Los módulos del Portal promedian 84 %.
+- El esfuerzo total se estima en **2.455 horas**: 1.940 en proyectos de negocio y 515 en back office. Cubre todo el historial, desde septiembre de 2025.
+- El centro es el **Portal Colher**: un solo sitio interno, con más de 40 pantallas, donde Ventas, Finanzas, Marketing, Almacén y las jefaturas trabajan con un único usuario y con datos del ERP.
+- Lo más nuevo es **Actividades entre áreas**: un tablero para que un área le pida trabajo a otra y quede registrado quién lo tiene y cuánto tarda. Está construido y a la espera de su puesta en marcha.
+- **El riesgo principal no es técnico, es de concentración**: todo el ecosistema lo mantiene una sola persona.
 
-## 2. Cómo leer estados y fechas
+### Horas estimadas por sistema
 
-Casi todos los servicios nacen de una plantilla común. Por eso la fecha en que se creó un repositorio no dice cuándo empezó el trabajo: el historial heredado de la plantilla es anterior al proyecto. Las fechas de este informe siguen tres reglas.
+| Sistema | Qué incluye | Avance promedio | Horas estimadas |
+|---|---|---|---|
+| Portal Colher | 12 módulos de negocio | 84 % | 1.290 |
+| Integraciones | Conexión con el ERP TR4 y con DualBiz | 83 % | 355 |
+| COLMENA | App de ventas en campo y su servidor | 60 % | 230 |
+| Sitio web corporativo | Página institucional | 80 % | 30 |
+| Tienda online (demo) | Prototipo para evaluar la venta en línea | 40 % | 35 |
+| Plataforma y soporte interno | 9 frentes de back office | no se mide en % | 515 |
+| **Total** | **26 fichas** | **79 %** (17 proyectos) | **2.455** |
 
-| Concepto | Qué significa |
-|---|---|
-| **Fecha de inicio** | El primer trabajo real sobre el proyecto. No cuenta el historial heredado de la plantilla. |
-| **Inicio desde el ingreso** | El primer cambio hecho después del 6 de abril de 2026. Sirve para separar lo heredado del equipo externo de lo hecho en la gestión actual. |
-| **Fecha de fin** | El último cambio significativo de un proyecto **estable**. Si el proyecto sigue recibiendo cambios, no tiene fecha de fin. |
-| **Cambios menores** | Correcciones pequeñas, documentación y ajustes de publicación. Se anotan en la ficha, pero **no reabren el proyecto ni mueven su fecha de fin**. |
+Cómo leer las horas: son una estimación. Parten del tiempo de trabajo que queda registrado en el historial de cambios de cada sistema (unas 1.090 horas en total, 575 de ellas desde el 6 de abril de 2026) y se ajustan al alza por lo que ese historial no muestra: análisis con las áreas, diseño, pruebas y puesta en marcha. Cada ficha explica su ajuste. Las tareas del área que no dejan registro (soporte a usuarios, cuentas, redes, compras) no están incluidas: figuran como "por registrar" en el documento de tareas del área.
 
-Dos aclaraciones importantes:
+## 2. Qué sistemas tiene Colher y cómo se conectan
 
-- **Fecha de fin no siempre significa "terminado".** Significa "sin cambios significativos desde esa fecha". Un proyecto pausado también tiene fecha de fin. Por eso hay que leerla siempre junto con el estado y el porcentaje.
-- **Hay proyectos que no se miden en porcentaje.** La plantilla base, el kit de conocimiento y un prototipo técnico son trabajo de back office: no tienen un alcance cerrado que medir. Su esfuerzo se muestra con otros indicadores (ver `informe/area/tareas-area.md`).
-
-Los estados que usa este informe:
-
-| Estado | Significado |
-|---|---|
-| En producción (mejora continua) | En uso diario y recibiendo funciones nuevas. Sin fecha de fin. |
-| En producción | En uso diario, sin cambios recientes. |
-| Estable / finalizado | Alcance cumplido y sin cambios significativos. |
-| En desarrollo | En construcción; todavía no lo usan sus destinatarios finales. |
-| Prototipo | Demostración o prueba técnica; no opera con datos ni usuarios reales. |
-| Pausado | Trabajo iniciado y detenido, a la espera de una decisión. |
-| Heredado sin cambios | Construido por el equipo externo y en uso, sin modificaciones desde el ingreso. |
-
-## 3. Qué existe y cómo se conecta
-
-La forma más simple de entenderlo es pensar en una empresa de distribución, que es justamente lo que es Colher.
+La forma más simple de verlo es pensar en la propia Colher: una distribuidora con un depósito, una oficina y vendedores en la calle.
 
 | En la analogía | Sistema | Qué hace |
 |---|---|---|
-| **La tienda y sus mostradores** | Portal Colher (sitio web) | Lo que el personal ve y usa: pedidos, ventas, stock, comisiones, precios, ofertas, presupuestos de marketing. |
-| **La trastienda** | Portal Colher (servidor central) | Calcula, guarda y envía todo lo que se ve en los mostradores. |
-| **La portería** | Servicio central de acceso | Revisa el pase de cada persona en la entrada de todos los sistemas. |
-| **La oficina de pases** | Administración de usuarios y permisos | Donde TI da de alta a las personas y define qué puede hacer cada una. |
-| **El camión que va cada día al depósito** | Puente de datos TR4 | Trae la información del ERP TR4 (ventas, cobranzas, stock, clientes, precios) y lleva de vuelta pedidos, clientes y precios, sin digitación. |
-| **El mensajero de la calle** | Integración DualBiz | Trae lo que ocurre con los vendedores en ruta: visitas, asistencia y recorridos. |
-| **El lector de documentos** | Servicio de inteligencia artificial | Lee las órdenes de compra que envían los clientes y las convierte en pedidos listos para revisar. |
-| **El área de análisis** | Inteligencia comercial (BI) | Convierte los datos en reportes: ventas contra objetivo, márgenes, cobertura, inventario. |
-| **El observador de la competencia** | Precios de la competencia | Anota los precios públicos de una cadena de farmacias y una cadena de supermercados, y los compara con los de Colher. |
-| **El archivo** | Almacén central de archivos | Guarda las imágenes y documentos de todos los sistemas, con registro de quién subió qué. |
-| **El reloj** | Programador de tareas automáticas | Dispara a su hora las sincronizaciones y los correos, y avisa si algo falla. |
-| **El molde y el manual de la casa** | Plantilla base y kit de conocimiento | Hacen que cada sistema nuevo se construya, se documente y se publique de la misma manera. |
+| **El depósito y el libro contable** | ERP TR4 (sistema de un proveedor) | Guarda la verdad oficial: facturas, stock, clientes, precios y cobranzas. |
+| **La oficina con sus mostradores** | Portal Colher | Donde el personal trabaja cada día: pedidos, ventas, catálogo, precios, promociones, comisiones, cuentas por cobrar, presupuesto de marketing y reportes. |
+| **El camión que va y vuelve del depósito todos los días** | Gestión TR4 | Trae del ERP la información al Portal y lleva de vuelta pedidos, clientes nuevos, precios y tipo de cambio, sin que nadie los digite dos veces. |
+| **El mensajero que trae noticias de la calle** | Integración con DualBiz | Trae lo que hacen los vendedores en ruta con la app de preventa actual: visitas, asistencia, clientes y recorridos. |
+| **La mochila propia del vendedor** | COLMENA (en desarrollo) | La app de Colher para trabajar la ruta desde el celular, incluso sin internet. Está pensada para reemplazar a la app de preventa de un proveedor externo. |
+| **La vitrina a la calle** | Sitio web corporativo y tienda online (demo) | Lo que ve el público: la presentación de la empresa para marcas y comercios, y una maqueta de cómo sería vender en línea. |
+| **Los cimientos, la portería, el reloj y el archivo** | Plataforma y soporte interno | El ingreso único con permisos por persona, las tareas que corren solas a su hora, el almacén de fotos y documentos y el mecanismo que publica las mejoras. |
 
 ### El recorrido de la información
 
-1. **Entrada.** Una persona abre el Portal. La portería valida su usuario y le entrega un pase con sus permisos. Ese mismo pase sirve en todos los sistemas.
-2. **Datos.** Cada día, el reloj le pide al camión que traiga del ERP TR4 las ventas, cobranzas, stock y clientes, y al mensajero que traiga de DualBiz las visitas y recorridos. Todo queda en la base de datos del portal.
-3. **Trabajo.** El personal registra pedidos (a mano o a partir del PDF que leyó la inteligencia artificial), gestiona precios, ofertas, comisiones y presupuestos de marketing. Lo que debe quedar en el ERP, el camión lo lleva de vuelta.
-4. **Reportes.** El área de análisis calcula los reportes y el portal los muestra. Algunos llegan solos por correo cada mañana.
-5. **Respaldo documental.** Fotos de artículos, adjuntos y respaldos van al archivo central.
+1. **Entrada.** Una persona entra al Portal con su usuario. La portería le reconoce y le muestra solo lo que le corresponde: un vendedor ve sus ventas y sus clientes; un jefe, las de su equipo; Gerencia, todo.
+2. **Datos.** Cada día, el reloj hace que el camión traiga del ERP las ventas, las cobranzas, el stock y los clientes, y que el mensajero traiga de DualBiz las visitas y los recorridos.
+3. **Trabajo.** El personal registra pedidos (a mano o a partir de la orden de compra que lee la inteligencia artificial), cambia precios, arma promociones, cierra comisiones y aprueba presupuestos de marketing. Lo que debe quedar en el ERP, el camión lo lleva de vuelta.
+4. **Reportes.** El Portal muestra ventas contra objetivo, cobertura, márgenes, inventario y precios de la competencia. Algunos reportes llegan solos por correo cada mañana.
+5. **Respaldo.** Fotos, adjuntos y documentos de respaldo quedan en el archivo central.
 
 ### Qué depende de qué
 
 | Si se detiene... | Efecto |
 |---|---|
-| El servicio central de acceso | Nadie puede iniciar sesión en ningún sistema. |
-| El puente de datos TR4 | El portal y los reportes se quedan con datos viejos, y los pedidos dejan de llegar solos al ERP. |
-| El programador de tareas | Las sincronizaciones dejan de correr. Hoy esa caída no genera ningún aviso. |
-| El servidor del Portal | El portal entero deja de funcionar. |
-| El servidor donde se publican los sistemas | Todos los servicios internos a la vez. |
+| El ingreso único (usuarios y permisos) | Nadie puede entrar al Portal ni a la app de ventas. |
+| La conexión con el ERP TR4 | El Portal y los reportes se quedan con datos viejos y los pedidos dejan de llegar solos al ERP. |
+| El reloj de tareas automáticas | Las copias de datos y los correos diarios dejan de salir. Hoy esa caída no genera ningún aviso. |
+| El servidor donde funcionan los sistemas | Todos los sistemas internos a la vez. |
 
-## 4. Tabla general de proyectos
+## 3. Qué es nuevo
 
-Ordenada por criticidad y avance. Las fechas siguen las reglas de la sección 2.
+### Actividades entre áreas (diciembre de 2026)
 
-| Proyecto | Categoría | Estado | Avance | Inicio | Inicio desde ingreso | Fin | Último cambio | Criticidad |
-|---|---|---|---|---|---|---|---|---|
-| Servicio central de acceso (AccessAPI) | Plataforma | Estable / finalizado | 95 % | 2025-09-13 | 2026-04-19 | 2026-10-26 | 2026-10-26 | Alta |
-| Portal Colher, sitio web (PortalColherSPA) | Producto | En producción (mejora continua) | 85 % | 2025-09-06 | 2026-04-24 | - | 2026-12-16 | Alta |
-| Puente de datos TR4 (MiddlewareTr4API) | Integración | En producción (mejora continua) | 85 % | 2025-09-10 | 2026-04-09 | - | 2026-12-11 | Alta |
-| Inteligencia comercial (BussinessInteligenceAPI) | Datos y BI | En producción (mejora continua) | 85 % | 2026-04-19 | 2026-04-19 | - | 2026-12-07 | Alta |
-| Usuarios y permisos (SecurityAPI) | Plataforma | En producción (mejora continua) | 85 % | 2025-09-13 | 2026-11-05 | - | 2026-11-09 | Alta |
-| Programador de tareas (JobAppAPI) | Automatización | En producción | 85 % | 2025-12-14 | sin cambios | - | 2025-12-29 | Alta |
-| Portal Colher, servidor central (PortalColherAPI) | Producto | En producción (mejora continua) | 82 % | 2025-09-09 | 2026-04-09 | - | 2026-12-17 | Alta |
-| COLMENA, servidor (ColmenaAPI) | Producto | En desarrollo | 65 % | 2026-09-12 | 2026-09-12 | - | 2026-11-20 | Alta |
-| COLMENA Móvil (ColmenaAPP) | App móvil | En desarrollo | 55 % | 2026-09-13 | 2026-09-13 | - | 2026-11-29 | Alta |
-| Almacén central de archivos (GalleryAPI) | Plataforma | En producción (mejora continua) | 90 % | 2026-09-23 | 2026-09-23 | - | 2026-11-19 | Media |
-| Integración DualBiz (MIddlewareDualBizAPI) | Integración | En producción (mejora continua) | 80 % | 2026-07-03 | 2026-07-03 | - | 2026-12-07 | Media |
-| Precios de la competencia (ScrappingAPI) | Datos y BI | En producción | 70 % | 2026-04-19 | 2026-04-19 | 2026-09-29 | 2026-09-29 | Media |
-| Inteligencia artificial, lectura de documentos (MiddlewareIAAPI) | Integración | Heredado sin cambios | 70 % | 2025-09-08 | sin cambios | - | 2026-03-11 | Media |
-| Kit de conocimiento y estándares (colher-devkit) | Back office | En producción (mejora continua) | no medible | 2026-09-11 | 2026-09-11 | - | 2026-12-16 | Media |
-| Plantilla base de servicios (TemplateNetCore8) | Back office | Estable / finalizado | no medible | 2026-05-20 | 2026-05-20 | 2026-05-20 | 2026-05-20 | Media |
-| Sitio web corporativo (colher-corporativo) | Sitio web | En desarrollo | 80 % | 2026-11-27 | 2026-11-27 | - | 2026-11-27 | Baja |
-| Tienda Colher Online (colher-market) | Producto | Prototipo | 40 % | 2026-11-27 | 2026-11-27 | - | 2026-11-27 | Baja |
-| Descarga del Registro de Ventas del SIAT (MIddlewareSiatAPI) | Automatización | Pausado | 30 % | 2026-07-10 | 2026-07-10 | 2026-07-10 | 2026-07-10 | Baja |
-| Servicio de datos en memoria (DataIntelligenceAPI) | Datos y BI | Prototipo | no medible | 2026-05-20 | 2026-05-20 | 2026-05-20 | 2026-05-20 | Baja |
+**Qué resuelve.** Hoy los pedidos entre áreas viajan por mensajes, llamadas y correos sueltos: no dejan registro, se pierden y nadie sabe cuánto demora cada cosa. Actividades los convierte en tarjetas dentro del Portal: un área pide, el encargado del área que recibe reparte, y el pedido avanza por columnas (por hacer, en proceso, en espera, hecho) a la vista de todos los involucrados.
+
+**Para quién.**
+
+- **Quien pide** ve en qué estado está su pedido sin tener que preguntar y recibe un aviso cuando se termina.
+- **Quien ejecuta** tiene en un solo lugar todo lo que le asignaron, con prioridad y fecha límite.
+- **Los encargados de área** reparten el trabajo y ven la carga de su equipo.
+- **Jefaturas y Gerencia** registran los acuerdos de las reuniones (cada acuerdo se convierte solo en una actividad con responsable) y consultan reportes de cumplimiento: qué se entrega a tiempo, dónde se atascan los pedidos y quién está sobrecargado.
+
+Incluye además avisos por correo y dentro del Portal, tareas que se repiten cada día, semana o mes (por ejemplo, un cierre mensual) y plantillas por área.
+
+**Estado: 85 %.** Está construido completo. Lo que falta no es construcción sino puesta en marcha: habilitar las pantallas, cargar los encargados de cada área, asignar permisos y acompañar las primeras semanas de uso. El beneficio es cualitativo: por primera vez se podrá medir cuánto tarda cada área en responder.
+
+### Promociones y motor de precios (octubre a diciembre de 2026)
+
+- El módulo se rehízo: ahora maneja tres clases de oferta (promoción con escalas y bonificaciones, liquidación y pack), cada una con su circuito de aprobación.
+- Un **motor de precios** carga solo el precio de oferta en el ERP el día que empieza y lo devuelve a su valor original el día que termina, dejando registro de cada cambio. Antes ese cuidado dependía de que alguien se acordara.
+- En diciembre se sumaron el catálogo de ofertas en PDF con fotos y el catálogo mensual de promociones y liquidaciones.
+- Pendiente principal: dejar programada y vigilada la corrida diaria del motor.
+
+### Presupuesto de marketing, PPP (octubre a diciembre de 2026)
+
+- El Pedido de Presupuesto Publicitario dejó de ser una planilla que circulaba por correo. Ahora cada pedido tiene número, aprobador y estado, y el aprobador puede decidir desde el correo sin entrar al Portal.
+- En diciembre se sumaron los grupos de pedidos (un solo correo al aprobador), devolver para corregir, anular, observar, el respaldo documental, el expediente completo en un solo PDF y un recordatorio diario.
+- Es el módulo que más pedidos de mejora recibió de sus usuarios en el último trimestre.
+
+### COLMENA (septiembre a noviembre de 2026)
+
+- Es la app propia para el vendedor en la calle: jornada, ruta, clientes, visitas, pedidos, cobranzas y reportes, con trabajo sin señal.
+- La primera etapa del servidor está en producción desde el 27 de octubre. La segunda, que permite operar la app completa, está construida y sin publicar. La app tuvo su primera entrega el 29 de noviembre, con jornada, ruta y clientes.
+- **Avance: 60 %.** Todavía no está en manos de los vendedores: faltan las pantallas de visitas y pedidos y una prueba completa con un vendedor y un celular reales. No tuvo cambios en diciembre.
+
+### Sitio web corporativo (noviembre de 2026)
+
+- La nueva página institucional, en español, inglés y portugués, dirigida a marcas que buscan distribuidor en Bolivia y a comercios que quieren comprarle a Colher. El portafolio de marcas sale del catálogo real.
+- **Avance: 80 %.** Está visible en una dirección provisional. Los formularios de contacto todavía no envían nada a nadie; no conviene difundirlo hasta resolverlo.
+
+### Otras novedades de diciembre
+
+- **Cobertura de visitas con mapa**, para que los supervisores vean qué clientes se visitaron.
+- **Ficha única del producto** en el catálogo, con fotos, precios, stock e historial.
+- **Cuentas por cobrar rediseñadas** (indicadores, calendario y vista para celular), terminadas y pendientes de publicar.
+
+Además, fuera de los sistemas, el área produjo **tutoriales en video del Portal** con herramientas de inteligencia artificial (ver el documento de tareas del área).
+
+## 4. Qué cambió desde el ingreso (6 de abril de 2026)
+
+El Encargado de Sistemas & BI trabajó para Colher como parte de un equipo externo desde septiembre de 2025 y asumió el área el 6 de abril de 2026. Hoy la lleva solo.
+
+**Lo que había al ingreso.** Un Portal centrado en el registro de pedidos con inteligencia artificial, los datos maestros, una primera versión de comisiones y de promociones, el ingreso de usuarios y la conexión con el ERP TR4, en uso desde febrero de 2026.
+
+**Lo que hay hoy.** El Portal pasó de ser un sistema de pedidos a ser el sistema de gestión comercial de la empresa.
+
+- **9 de los 17 proyectos nacieron después del ingreso**: inteligencia comercial, monitoreo de precios de la competencia, finanzas (cuentas por cobrar y facturas de impuestos), dashboard de ventas, Actividades entre áreas, integración con DualBiz, COLMENA, sitio web corporativo y tienda online (demo).
+- **Los 8 heredados siguieron creciendo**: catálogo con cambios de precio controlados, ventas con correo diario, comisiones con cierre de mes, promociones con motor de precios, el PPP (que en la práctica se construyó entero desde octubre) y la conexión con el ERP, que pasó de solo copiar datos a registrar en TR4 pedidos, clientes, precios y tipo de cambio.
+- **En back office** se crearon el kit de desarrollo asistido por IA y el almacén central de archivos, y quedó definido el esquema de publicación automática: en el último mes el Portal recibió quince entregas de mejoras sin cortes.
+- **En el historial**, cerca de la mitad del tiempo de trabajo registrado en todos los sistemas (575 de 1.090 horas) corresponde al periodo posterior al ingreso.
+
+| Cuándo | Qué se incorporó |
+|---|---|
+| Abril a junio | Inteligencia comercial (reportes de ventas, cobertura, márgenes e inventario) y monitoreo de precios de la competencia. |
+| Julio a septiembre | Integración con DualBiz; vendedores, asistencia y catálogo con precios; ventas; cuentas por cobrar con compromisos de pago; dashboard de inicio; inicio de COLMENA; kit de desarrollo y almacén de archivos. |
+| Octubre y noviembre | PPP con aprobación por correo; nuevo módulo de promociones y motor de precios; comisiones con cierre de mes; primera etapa de COLMENA en producción; publicación automática definitiva; sitio corporativo y demo de tienda online. |
+| Diciembre | Actividades entre áreas; grupos y expediente del PPP; catálogo de ofertas en PDF; cobertura de visitas con mapa; ficha única del producto. |
+
+## 5. Proyectos por sistema
+
+### Portal Colher (12 módulos, 1.290 horas)
+
+| Proyecto | Estado | Avance | Horas |
+|---|---|---|---|
+| Inteligencia comercial: reportes y análisis | En uso (mejora continua) | 85 % | 190 |
+| Catálogo de productos y stock por almacén | En uso (mejora continua) | 85 % | 170 |
+| Registro de pedidos con inteligencia artificial | En uso (mejora continua) | 85 % | 150 |
+| Comisiones de vendedores | En uso (mejora continua) | 90 % | 115 |
+| Datos maestros: clientes, precios, stock, almacenes y cobranza | En uso | 90 % | 115 |
+| Promociones y motor de precios | En uso (mejora continua) | 80 % | 110 |
+| Presupuesto de marketing (PPP) | En uso (mejora continua) | 90 % | 90 |
+| Ventas y facturas de venta | En uso (mejora continua) | 85 % | 85 |
+| Actividades entre áreas | En desarrollo | 85 % | 80 |
+| Monitoreo de precios de la competencia | En uso | 70 % | 75 |
+| Finanzas: cuentas por cobrar y facturas de impuestos | En uso (mejora continua) | 75 % | 70 |
+| Dashboard de ventas | En uso (mejora continua) | 85 % | 40 |
+
+### Integraciones con otros sistemas (355 horas)
+
+| Proyecto | Estado | Avance | Horas |
+|---|---|---|---|
+| Gestión TR4 (conexión con el ERP) | En uso (mejora continua) | 85 % | 310 |
+| Integración con la app de preventa DualBiz | En uso (mejora continua) | 80 % | 45 |
+
+### COLMENA (230 horas)
+
+| Proyecto | Estado | Avance | Horas |
+|---|---|---|---|
+| COLMENA: app de ventas en campo | En desarrollo | 60 % | 230 |
+
+### Sitios web (65 horas)
+
+| Proyecto | Estado | Avance | Horas |
+|---|---|---|---|
+| Sitio web corporativo | En desarrollo | 80 % | 30 |
+| Tienda online (demo) | Prototipo | 40 % | 35 |
+
+### Plataforma y soporte interno (back office, 515 horas)
+
+No se miden en porcentaje porque no tienen un alcance cerrado: crecen con cada módulo nuevo.
+
+| Frente | Estado | Avance | Horas |
+|---|---|---|---|
+| Plataforma del Portal (base común) | Operativo (mejora continua) | no se mide | 125 |
+| Gestión de vendedores | Operativo (mejora continua) | no se mide | 120 |
+| Usuarios y permisos | Operativo (mejora continua) | no se mide | 90 |
+| Kit de desarrollo asistido por IA (DevKit) | Operativo (mejora continua) | no se mide | 75 |
+| Tareas automáticas y sincronizaciones programadas | Operativo | no se mide | 35 |
+| Almacén central de archivos e imágenes | Operativo (mejora continua) | no se mide | 30 |
+| Publicación automática y servidores (despliegues) | Estable | no se mide | 25 |
+| Base común para construir nuevos servicios | Estable | no se mide | 10 |
+| Prototipos de análisis de datos | Estable | no se mide | 5 |
 
 Notas de lectura:
 
-- **Precios de la competencia** y **SIAT** tienen fecha de fin porque dejaron de recibir cambios, no porque estén terminados (70 % y 30 %).
-- **Programador de tareas** e **Inteligencia artificial** no tienen fecha de inicio desde el ingreso ni fecha de fin: funcionan con la versión que dejó el equipo externo y no fue necesario tocarlos.
-- **Usuarios y permisos** tuvo 2 cambios menores el 2026-11-09, posteriores a su último cambio significativo (2026-11-05). Están anotados en su ficha y no cambian sus fechas.
-- En ningún proyecto estable se registraron cambios menores posteriores a la fecha de fin.
+- **"En uso (mejora continua)"** significa que el personal lo usa a diario y sigue recibiendo funciones nuevas. Por eso casi ningún proyecto llega al 100 %: se ajusta cada vez que cambia una regla del negocio.
+- **Monitoreo de precios de la competencia** no recibe cambios desde fines de septiembre. Está en uso, pero al 70 %: la actualización de precios todavía se lanza a mano.
+- **La tienda online** se mide contra una tienda en operación, no contra la demostración. Como maqueta está prácticamente terminada.
 
-### Resumen por estado
-
-| Estado | Cantidad | Proyectos |
-|---|---|---|
-| En producción (mejora continua) | 8 | Portal (sitio y servidor), Puente TR4, BI, Usuarios y permisos, Almacén de archivos, Integración DualBiz, Kit de conocimiento |
-| En producción | 2 | Precios de la competencia, Programador de tareas |
-| Estable / finalizado | 2 | Servicio central de acceso, Plantilla base |
-| Heredado sin cambios | 1 | Inteligencia artificial |
-| En desarrollo | 3 | COLMENA servidor, COLMENA Móvil, Sitio corporativo |
-| Prototipo | 2 | Tienda Colher Online, Servicio de datos en memoria |
-| Pausado | 1 | SIAT |
-
-## 5. Proyectos por categoría
-
-### Producto: lo que usa el personal y el cliente
-
-- **Portal Colher, sitio web (85 %).** 45 pantallas, unas 40 en uso. Versión 3.16.0 del 14 de diciembre. Pedidos desde PDF, ventas, stock, precios, ofertas, comisiones, cuentas por cobrar, reportes, fuerza de ventas con mapa GPS y presupuestos de marketing (PPP).
-- **Portal Colher, servidor central (82 %).** 283 funciones. 39 versiones publicadas desde febrero de 2026, 24 de ellas en las últimas ocho semanas. El módulo más nuevo, el gestor de actividades, se publicó entre el 15 y el 17 de diciembre y aún no pasó por un periodo de uso real.
-- **COLMENA, servidor (65 %).** 46 funciones. La primera fase está en producción desde el 27 de octubre. La segunda, que permite operar la app completa, está programada pero sin publicar: hay 11 cambios terminados que no están en producción.
-- **Tienda Colher Online (40 %, prototipo).** Maqueta navegable de 15 pantallas con productos reales y compras, pagos y cuentas simulados. Existe para apoyar una decisión de negocio, no para vender.
-
-### App móvil
-
-- **COLMENA Móvil (55 %).** Aplicación Android para el vendedor, con trabajo sin internet. Están listas la jornada, la ruta y los clientes; falta lo que genera la venta (visitas y pedidos) y las pantallas de consulta. La desarrolla un colaborador distinto del encargado del área.
-
-### Integración: los puentes con otros sistemas
-
-- **Puente de datos TR4 (85 %).** 81 funciones y 16 versiones. Es el servicio del que dependen todos los datos del portal. Además de leer, escribe en el ERP pedidos, clientes, precios y tipo de cambio.
-- **Integración DualBiz (80 %).** 19 funciones. Copia 8 tipos de datos de la app de preventa y entrega 7 reportes en vivo; 4 ya tienen pantalla en el portal.
-- **Inteligencia artificial (70 %, heredado).** Lee órdenes de compra en PDF, Excel y CSV. En uso con la versión de marzo de 2026 que dejó el equipo externo.
-
-### Datos y BI
-
-- **Inteligencia comercial (85 %).** 26 funciones que alimentan 7 pantallas del portal y el correo diario de ventas. 6 versiones entre noviembre y diciembre.
-- **Precios de la competencia (70 %).** 34 funciones. Cubre una cadena de farmacias completa y una cadena de supermercados por sucursal. Sin cambios desde el 29 de septiembre; los precios se actualizan a pedido, no de forma programada.
-- **Servicio de datos en memoria (prototipo).** Prueba técnica de un día. Cumplió su objetivo: la técnica se aprovechó en BI y en competencia. Hoy no lo usa nadie.
-
-### Plataforma: las piezas comunes a todos
-
-- **Servicio central de acceso (95 %).** 7 funciones. Versión 1.0.0 del 27 de octubre. Lo que falta no es funcionalidad, sino consolidación.
-- **Usuarios y permisos (85 %).** 39 funciones. Versión 1.0.0 del 9 de noviembre. Falta administrar roles desde el portal y el historial de cambios de usuarios.
-- **Almacén central de archivos (90 %).** 12 funciones. Versión 1.0.0 del 19 de noviembre, ya en uso por el Portal y por COLMENA.
-
-### Automatización
-
-- **Programador de tareas (85 %).** Funciona a diario con la versión de diciembre de 2025. Las tareas nuevas se agregan desde el portal, sin tocar el código.
-- **SIAT (30 %, pausado).** Robot para descargar el Registro de Ventas de Impuestos Nacionales. Todo el trabajo es de un solo día (10 de julio). No se ha probado contra el sitio real.
-
-### Sitio web
-
-- **Sitio web corporativo (80 %).** 10 pantallas en tres idiomas, con el portafolio de marcas generado desde el catálogo real. Visible en una dirección provisional. Los formularios todavía no envían nada a nadie.
-
-### Back office: no se miden en porcentaje
-
-- **Kit de conocimiento y estándares.** 11 paquetes, unos 86 documentos y 10 procedimientos automatizados. 100 cambios entre septiembre y diciembre.
-- **Plantilla base de servicios.** El molde del que nacen los servicios. Una reestructuración el 20 de mayo de 2026.
-
-El detalle del trabajo de back office está en `informe/area/tareas-area.md`.
-
-## 6. Qué cambió desde el ingreso (6 de abril de 2026)
-
-### En cifras
-
-| Indicador | Valor |
-|---|---|
-| Cambios registrados en los repositorios | 763 (538 significativos, 225 menores) |
-| Versiones publicadas en producción | 63 de las 110 que existen |
-| Proyectos nuevos iniciados | 11 de 19 |
-| Proyectos heredados que se siguieron ampliando | 6 (incluye la plantilla base) |
-| Proyectos heredados sin tocar | 2 |
-| Sistemas con publicación automática | 12 de 19 |
-
-Ritmo mensual de cambios (significativos más menores):
-
-| Abr | May | Jun | Jul | Ago | Sep | Oct | Nov | Dic (al 17) |
-|---|---|---|---|---|---|---|---|---|
-| 29 | 52 | 66 | 53 | 33 | 87 | 131 | 194 | 118 |
-
-El ritmo se triplicó a partir de septiembre, cuando se incorporaron el kit de conocimiento y la publicación automática estandarizada.
-
-### Heredado del equipo externo y ampliado
-
-- **Portal Colher (sitio y servidor).** De un portal de pedidos pasó a ser el sistema de gestión comercial de la empresa. Se sumaron: reportes de gestión y competencia (mayo y junio), vendedores, asistencia y catálogo con precios (julio), módulo de ventas y SIAT (agosto), cuentas por cobrar con compromisos de pago y tablero de indicadores (septiembre), presupuestos de marketing con aprobación por correo (octubre), comisiones con cierre de mes y ofertas con motor de precios (noviembre), cobertura de visitas con GPS, ficha única del artículo y gestor de actividades (diciembre).
-- **Puente de datos TR4.** 66 cambios significativos. Pasó de sincronizar datos a escribir en el ERP con auditoría: precios, alta de clientes, cambio de línea de artículos, tipo de cambio diario. Se sumaron cobranzas, cartera, inventario valorado y reportes por correo.
-- **Servicio central de acceso.** Se agregó el control de acceso por aplicación y la estructura comercial (vendedor, supervisor, jefe). Cerrado en octubre con la versión 1.0.0.
-- **Usuarios y permisos.** Publicado como versión 1.0.0 en noviembre con despliegue automático.
-
-### Creado en esta gestión
-
-| Mes | Proyecto |
-|---|---|
-| Abril | Inteligencia comercial (BI) y Precios de la competencia |
-| Mayo | Reestructuración de la plantilla base; prototipo de datos en memoria |
-| Julio | Integración DualBiz; prototipo del SIAT |
-| Septiembre | COLMENA (servidor y app), Kit de conocimiento, Almacén central de archivos |
-| Octubre a noviembre | Publicación automática estandarizada en los servicios; versiones 1.0.0 de Acceso, Seguridad, Archivos y BI |
-| Noviembre | Sitio web corporativo y prototipo de la Tienda Colher Online |
-
-### Heredado y sin cambios
-
-- **Programador de tareas** e **Inteligencia artificial** siguen en uso tal como los dejó el equipo externo. No fue necesario modificarlos, pero tampoco se pusieron al estándar actual de documentación y publicación.
-
-## 7. Riesgos principales
+## 6. Riesgos principales
 
 Ordenados por impacto para la empresa. Todos salen de las fichas de proyecto.
 
 | # | Riesgo | Dónde aparece | Qué implica |
 |---|---|---|---|
-| 1 | **Concentración de conocimiento en una sola persona** | Todo el ecosistema; la app móvil depende de un único colaborador distinto | Si esa persona no está disponible, no hay quien opere ni repare los sistemas de los que dependen comercial, finanzas, marketing y jefaturas. |
-| 2 | **Mejoras de seguridad pendientes** | Varios sistemas | Existe un plan de endurecimiento de seguridad; su detalle está en un documento interno del área de TI. Es trabajo acotado y debe priorizarse. |
-| 3 | **Sin pruebas automáticas** | Señalado en 16 de las 19 fichas | Cada versión se valida a mano. Con 63 versiones en ocho meses, crece la probabilidad de que un cambio afecte algo que ya funcionaba. |
-| 4 | **Caída silenciosa del programador de tareas** | Programador de tareas | Si el servicio se detiene, las sincronizaciones dejan de correr y no llega ningún aviso. Además se publica a mano y sin versiones. |
-| 5 | **Dependencia de terceros** | ERP TR4, DualBiz, proveedor de inteligencia artificial, tiendas en línea de la competencia, sitio del SIAT | Un cambio o una caída del tercero afecta al sistema correspondiente, a veces sin aviso. |
-| 6 | **Un único servidor de publicación y operación** | Todos los servicios internos | No hay un entorno de pruebas separado montado; los cambios van directo a producción. |
-| 7 | **COLMENA sin prueba de punta a punta** | COLMENA servidor y app | Falta poner en marcha la segunda fase y probarla con un vendedor y un celular reales. |
-| 8 | **Datos personales enviados a un proveedor externo** | Inteligencia artificial | Falta definir la política de retención y de consentimiento. |
-| 9 | **Sitio corporativo con formularios simulados** | Sitio web corporativo | Un visitante creería haber contactado a Colher y nadie recibiría el mensaje. No debe difundirse hasta resolverlo. |
-| 10 | **La plantilla quedó atrasada** | Plantilla base | Un servicio nuevo nacería sin la publicación automática ni las mejoras de los últimos meses. |
+| 1 | **Concentración de conocimiento en una persona** | Todo el ecosistema; la app de COLMENA depende además de un único colaborador | Si esa persona no está disponible por vacaciones, enfermedad o salida, no hay quien opere ni repare los sistemas de los que dependen Ventas, Finanzas, Marketing y las jefaturas. |
+| 2 | **Mejoras de seguridad pendientes** | Varios sistemas | El detalle está en un documento interno del área de TI. Es trabajo acotado y debe tener prioridad. |
+| 3 | **Cada mejora se valida a mano** | Casi todas las fichas | No hay comprobaciones automáticas antes de publicar. Con varias entregas por semana, crece la probabilidad de que un cambio afecte algo que ya funcionaba, sobre todo en cálculos sensibles como comisiones. |
+| 4 | **Caída silenciosa de las tareas automáticas** | Tareas automáticas y sincronizaciones | Si el reloj se detiene, las copias de datos y los correos dejan de salir y no llega ningún aviso. |
+| 5 | **Trabajo terminado que aún no está en uso** | Actividades, segunda etapa de COLMENA, rediseño de cuentas por cobrar, importación masiva de precios | El esfuerzo ya se hizo, pero no rinde hasta que se publique y se acompañe su primer uso. |
+| 6 | **Procesos que todavía dependen de que alguien los lance** | Precios de la competencia, copia de datos de DualBiz, corrida diaria del motor de precios | Si nadie los ejecuta, el Portal muestra información desactualizada sin advertirlo. |
+| 7 | **Dependencia de terceros** | ERP TR4, DualBiz, proveedor de inteligencia artificial, tiendas en línea de una cadena de farmacias y una cadena de supermercados | Un cambio o una caída del tercero afecta al sistema correspondiente, a veces sin aviso. |
+| 8 | **Un único servidor y sin entorno de pruebas** | Todos los sistemas internos | Las mejoras van directo a producción, y si el equipo que publica no está disponible no se puede publicar. |
+| 9 | **COLMENA sin prueba de punta a punta** | COLMENA | La app no puede entregarse a los vendedores hasta probar el recorrido completo con un vendedor y un celular reales. |
+| 10 | **Sitio corporativo con formularios simulados** | Sitio web corporativo | Un visitante creería haber contactado a Colher y nadie recibiría el mensaje. |
 
-## 8. Recomendaciones
+## 7. Recomendaciones
 
 ### Decisiones que corresponden a gerencia
 
-1. **Continuidad del área.** Evaluar un perfil de apoyo para las tareas operativas (soporte, cuentas, equipos) y reservar tiempo en horario laboral para la documentación de continuidad que falta: inventario de accesos resguardado de forma segura, procedimientos de respaldo y restauración probados, y guía de incidentes comunes.
-2. **COLMENA.** Fijar una fecha para la puesta en marcha de la segunda fase y una prueba piloto con un vendedor. Resolver las decisiones de negocio abiertas: de dónde sale la ruta en el ERP, si se permite iniciar el día sin señal y qué datos descarga un distribuidor.
-3. **SIAT.** Retomarlo con un plazo o archivarlo. Hoy está al 30 % y sin tocar desde julio.
-4. **Tienda Colher Online.** Decidir si Colher venderá directamente al consumidor final. El prototipo existe para apoyar esa decisión; seguir desarrollando antes de tomarla no tiene sentido.
-5. **Sitio web corporativo.** Definir quién recibe cada tipo de solicitud y autorizar el paso al dominio de la empresa. Confirmar con Comercial las cifras que se muestran.
-6. **Servicio de datos en memoria.** Archivarlo.
+1. **Continuidad del área.** Evaluar un perfil de apoyo para las tareas operativas (soporte a usuarios, cuentas, equipos, compras) y reservar tiempo en horario laboral para la documentación de continuidad que falta: inventario de accesos resguardado de forma segura, respaldo y restauración probados y guía de incidentes comunes.
+2. **Puesta en marcha de Actividades.** Fijar una fecha de inicio, nombrar un encargado por área y empezar con dos o tres áreas antes de abrirlo a toda la empresa.
+3. **COLMENA.** Fijar una fecha para una prueba piloto con un vendedor y resolver las decisiones de negocio abiertas: de dónde sale la ruta en el ERP, si se permite iniciar el día sin señal y qué datos descarga un distribuidor.
+4. **Tienda online.** Decidir si Colher venderá directamente al consumidor final. El prototipo existe para apoyar esa decisión; seguir construyendo antes de tomarla no tiene sentido.
+5. **Sitio web corporativo.** Definir quién recibe cada tipo de solicitud y autorizar el paso al dominio de la empresa. Confirmar con el área Comercial las cifras que se muestran.
+6. **Descarga del Registro de Ventas de Impuestos Nacionales.** Está pausada y sin validar: retomarla con un plazo o archivarla.
 
-### Trabajo técnico, por orden de prioridad
+### Trabajo del área, por orden de prioridad
 
-1. **Plan de endurecimiento de seguridad.** Ejecutar las mejoras de seguridad pendientes (detalle en documento interno del área de TI). Es el pendiente que más se repite y el de mayor impacto.
-2. **Vigilancia del programador de tareas.** Un aviso automático cuando el servicio se cae, y llevarlo a la publicación automática con versiones.
-3. **Pruebas automáticas, empezando por lo crítico.** Servicio central de acceso, puente TR4 y los cálculos de comisiones y reportes.
-4. **Poner al día la plantilla base** con lo que ya tienen los servicios que nacieron de ella.
-5. **Ordenar lo que quedó a medias.** Integrar a la versión principal los cambios de septiembre de Precios de la competencia; publicar lo aprobado del portal (actividades e importación masiva de precios); programar la actualización de precios de la competencia y la copia de datos de DualBiz.
-6. **Poner al estándar los dos sistemas heredados** (Programador de tareas e Inteligencia artificial): documentación en el kit, seguridad y publicación.
+1. **Mejoras de seguridad pendientes** (detalle en documento interno del área de TI).
+2. **Aviso automático cuando las tareas automáticas se detienen**, y sumarlas a la publicación automática.
+3. **Publicar lo que ya está terminado**: pantallas de Actividades, rediseño de cuentas por cobrar, importación masiva de precios y últimos ajustes del PPP.
+4. **Comprobaciones automáticas, empezando por lo crítico**: ingreso de usuarios, conexión con el ERP y cálculos de comisiones y reportes.
+5. **Programar lo que hoy se lanza a mano**: precios de la competencia, copia de datos de DualBiz y corrida diaria del motor de precios.
+6. **Poner al día la base común** de la que nacen los sistemas nuevos, que quedó atrás respecto de las mejoras de los últimos meses.
+7. **Llevar un registro simple de solicitudes de soporte**, para poder medir la carga del área que hoy no deja rastro.
 
-## 9. Cómo se mantiene este informe
+## 8. Cómo se mantiene este informe
 
-- Cada ficha de `informe/proyectos/` guarda hasta qué cambio del repositorio fue analizada. En la siguiente actualización solo se leen los cambios posteriores; no se vuelve a recorrer lo ya revisado.
-- El punto de control de la última sincronización se guarda junto con el sitio, de modo que cada actualización parte de donde quedó la anterior.
-- Las tareas del área que no se miden con porcentaje están en `informe/area/tareas-area.md`.
+- Cada ficha guarda hasta qué fecha fue analizada. En la siguiente actualización solo se revisan los cambios posteriores.
+- Las tareas del área que no se miden en porcentaje están en el documento de tareas del área.
 - Este informe no contiene claves, direcciones internas ni datos de clientes.
