@@ -1,0 +1,140 @@
+{
+  "org": "Colher",
+  "ingreso": "2026-04-06",
+  "repos": {
+    "PortalColherAPI": {
+      "last_sha": "8e0b41ff7d3d01ce97e53ed4b39a79f5608b5d0b",
+      "last_commit_date": "2026-12-17",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "8e0b41f",
+      "analyzed_at": "2026-12-18"
+    },
+    "colher-devkit": {
+      "last_sha": "40b33177f241b72918ad3c145e6c42edfcf9b9dc",
+      "last_commit_date": "2026-12-16",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "40b3317",
+      "analyzed_at": "2026-12-18"
+    },
+    "PortalColherSPA": {
+      "last_sha": "87e1fccf83c32b5984e86b4f08a733596f473f73",
+      "last_commit_date": "2026-12-16",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "8306ac6",
+      "analyzed_at": "2026-12-18"
+    },
+    "MiddlewareTr4API": {
+      "last_sha": "f8c9302efa51f0fcc31fcc6e05dbb87b0d575091",
+      "last_commit_date": "2026-12-11",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "f8c9302",
+      "analyzed_at": "2026-12-18"
+    },
+    "BussinessInteligenceAPI": {
+      "last_sha": "5177d83998bb630074d3325bd1057dfb021618fb",
+      "last_commit_date": "2026-12-07",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "5177d83",
+      "analyzed_at": "2026-12-18"
+    },
+    "MIddlewareDualBizAPI": {
+      "last_sha": "79c847fac4cc0fa9babfbe7ca83f6b2d3baca91b",
+      "last_commit_date": "2026-12-07",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "79c847f",
+      "analyzed_at": "2026-12-18"
+    },
+    "ColmenaAPP": {
+      "last_sha": "fd828efe7d89569650009169251f928c427c5096",
+      "last_commit_date": "2026-11-29",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "fd828ef",
+      "analyzed_at": "2026-12-18"
+    },
+    "colher-corporativo": {
+      "last_sha": "83b134248d07b3e9265edb79e6f1af934160b7f0",
+      "last_commit_date": "2026-11-27",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "83b1342",
+      "analyzed_at": "2026-12-18"
+    },
+    "colher-market": {
+      "last_sha": "5f7f30a4d898b963f587f2085003758634386677",
+      "last_commit_date": "2026-11-27",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "5f7f30a",
+      "analyzed_at": "2026-12-18"
+    },
+    "ColmenaAPI": {
+      "last_sha": "eecd8be7f5c106aa3569fd9a60a2633493edacf2",
+      "last_commit_date": "2026-11-20",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "927e826",
+      "analyzed_at": "2026-12-18"
+    },
+    "GalleryAPI": {
+      "last_sha": "09522d718588c27e52dab233bce8e16ea1710ff9",
+      "last_commit_date": "2026-11-19",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "09522d7",
+      "analyzed_at": "2026-12-18"
+    },
+    "SecurityAPI": {
+      "last_sha": "eb4c8996e1fb29681691b4224011ea8b059e7cc1",
+      "last_commit_date": "2026-11-09",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "eb4c899",
+      "analyzed_at": "2026-12-18"
+    },
+    "AccessAPI": {
+      "last_sha": "2776ac8b2aded9a50b324cc24d135c7e276dd026",
+      "last_commit_date": "2026-10-26",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "2776ac8",
+      "analyzed_at": "2026-12-18"
+    },
+    "ScrappingAPI": {
+      "last_sha": "96d691b74099e7a76eef06710b992f3b4e7b8ad9",
+      "last_commit_date": "2026-09-29",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "bb68c1d",
+      "analyzed_at": "2026-12-18"
+    },
+    "MIddlewareSiatAPI": {
+      "last_sha": "b5428f72de1578e7793c4bfe5d550d065efa0420",
+      "last_commit_date": "2026-07-10",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "b5428f7",
+      "analyzed_at": "2026-12-18"
+    },
+    "DataIntelligenceAPI": {
+      "last_sha": "dd3cfe2ee3113925e47e4ba263908460e88a2b7d",
+      "last_commit_date": "2026-05-20",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "dd3cfe2",
+      "analyzed_at": "2026-12-18"
+    },
+    "TemplateNetCore8": {
+      "last_sha": "a49f6e58f9dfd914082b5f3dc9f0a127c4261032",
+      "last_commit_date": "2026-05-20",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "a49f6e5",
+      "analyzed_at": "2026-12-18"
+    },
+    "JobAppAPI": {
+      "last_sha": "d632200f7a4fa9d548d9f7d49d5781903c2c760d",
+      "last_commit_date": "2025-12-29",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "d632200",
+      "analyzed_at": "2026-12-18"
+    },
+    "MiddlewareIAAPI": {
+      "last_sha": "5a57e00eb8beaf26438d0ff12848e72710e48bfc",
+      "last_commit_date": "2026-03-11",
+      "synced_at": "2026-12-18",
+      "analyzed_sha": "5a57e00",
+      "analyzed_at": "2026-12-18"
+    }
+  },
+  "synced_at": "2026-12-18"
+}

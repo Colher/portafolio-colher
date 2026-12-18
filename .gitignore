@@ -1,0 +1,8 @@
+.cache/
+node_modules/
+*.log
+
+# Solo local: material técnico y datos crudos de commits (fuente del análisis, NO se publica)
+informe/tecnico/
+data/repos/
+data/pending.json
